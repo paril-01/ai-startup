@@ -1,0 +1,10 @@
+.venv/
+.research-venv/
+.clean-venv/
+.vscode/
+.dist/
+.github/modernize/.runtime/
+__pycache__/
+*.egg-info/
+build/
+Repository_Memory_Evidence.zip

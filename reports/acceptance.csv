@@ -1,0 +1,21 @@
+requirement,coverage,proof_or_limit
+byte exact and moved lines,tested,"test_shifted_lines, test_unicode_CRLF"
+changed dependency unchanged caller,tested,test_dependency_unchanged_caller
+new override / negative lookup,conservative fallback tested,test_new_binding_invalidates_negative_search; no precise runtime resolver
+cycles deletion rename,tested,"test_cycle_union, test_delete_rename"
+malformed / nonUTF8,unknown tested,"test_malformed, test_non_UTF8_explicit_unknown"
+A-B-A checkout,tested,"test_git_real_checkout, test_branch_ABA"
+parallel index writers,tested,test_parallel_process_stale_writer
+parallel evidence writers,tested,test_evidence_parallel_append
+crash publication rollback,tested,test_crash_transaction
+revocation and source change gap,tested review-only,"test_revocation, test_check_apply_gap_review_only"
+repeated action and edit preservation,tested,"test_repeated_action, test_user_edits"
+recovery contaminated suffix,tested synthetic event lineage,test_recovery; no hosted attention-state claim
+lost / duplicate events,full reconciliation tested,test_lost_duplicate_events_reconciled
+cold-rebuild equivalence,tested,temporary fixtures plus 15 public edit checks
+source JSON language equivalence,tested mechanism only,"two pinned public projects, no GPT trials"
+no-op,tested,test_noop
+symlink boundary,skipped on Windows,host denied creation; original archive rejects symlink entries
+live editor / pending GPT cancellation,unimplemented,disk-only source; no live model cancellation
+bulk updates / real collaborator frequency,unmeasured,no prevalence or throughput inference
+conditional source application,unsupported,review-only; no source write API

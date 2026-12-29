@@ -1,0 +1,13 @@
+task,repo,planned_cells,qualified,real_runs,A,B,C,D,R
+matplotlib__matplotlib-23476,matplotlib__matplotlib,20,0,0,pending,pending,pending,pending,pending
+psf__requests-1724,psf__requests,20,0,0,pending,pending,pending,pending,pending
+pydata__xarray-4075,pydata__xarray,20,0,0,pending,pending,pending,pending,pending
+pydata__xarray-6721,pydata__xarray,20,0,0,pending,pending,pending,pending,pending
+pylint-dev__pylint-4551,pylint-dev__pylint,20,0,0,pending,pending,pending,pending,pending
+pylint-dev__pylint-6386,pylint-dev__pylint,20,0,0,pending,pending,pending,pending,pending
+pytest-dev__pytest-7205,pytest-dev__pytest,20,0,0,pending,pending,pending,pending,pending
+scikit-learn__scikit-learn-14629,scikit-learn__scikit-learn,20,0,0,pending,pending,pending,pending,pending
+sphinx-doc__sphinx-7462,sphinx-doc__sphinx,20,0,0,pending,pending,pending,pending,pending
+sphinx-doc__sphinx-8056,sphinx-doc__sphinx,20,0,0,pending,pending,pending,pending,pending
+sympy__sympy-13551,sympy__sympy,20,0,0,pending,pending,pending,pending,pending
+sympy__sympy-13757,sympy__sympy,20,0,0,pending,pending,pending,pending,pending

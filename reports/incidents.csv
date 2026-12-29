@@ -1,0 +1,13 @@
+track,kind,observation,disposition
+bootstrap,setup_failure,Broken Anaconda venv; replaced with separate Python 3.12.2 project venv,resolved
+shell,setup_failure,Initial relative interpreter paths wrong; explicit paths used thereafter,resolved
+Windows-Git,harness_failure,Git CRLF checkout changed test preimage; local disposable repo autocrlf disabled,resolved
+Windows-encoding,reproduction_failure,cp1252 decoding prevented review after full training,preserved; inherited UTF8 rerun
+Windows-newlines,reproduction_failure,Original LF byte equality fails on CRLF serialization,preserved; versioned writer correction
+Windows-numeric,quarantined,Full original numerical tolerance not met,not relaxed
+task-metadata,provenance_limitation,Requested dataset revision not exposed in row replies,unverified
+symlink,capability_omission,Windows privilege denied,test skipped
+solver-security,preflight_gate,No scored solver boundary qualified,zero solver runs
+bootstrap-ledger,evidence_limitation,Early tool commands not all captured in local ledger,conversation transcript retained
+Git-delivery,permission_and_ownership_gate,Sandbox cannot write index; host Git refuses sandbox-owned metadata,files saved uncommitted; no protection bypass
+Git-delivery-2026-12-29,ownership_resolved,Only .git metadata ownership corrected to intended host account,No global safety exception; user requested GitHub push
