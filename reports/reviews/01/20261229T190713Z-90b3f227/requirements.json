@@ -1,0 +1,82 @@
+{
+  "claim_boundaries": {
+    "external_independent_review": "pending; not performed by implementation agent",
+    "historical_scope": "dictutils behavior and regression only",
+    "provider_end_to_end_qualification": "BLOCKED until Prompt 06; no model positive control claimed",
+    "release_approval": false
+  },
+  "clean_install_and_reproducibility": {
+    "checks": [
+      "build-wheel",
+      "clean-install",
+      "clean-package-identity",
+      "clean-offline-replay"
+    ],
+    "status": "PASS"
+  },
+  "complete_regression_testing": {
+    "checks": [
+      "baseline-tests",
+      "regressions",
+      "clean-regressions"
+    ],
+    "status": "PASS"
+  },
+  "evidence_integrity_and_provenance": {
+    "checks": [
+      "zip-checks",
+      "historical-inputs-unchanged",
+      "negative-evidence"
+    ],
+    "status": "PASS"
+  },
+  "historical_failure_and_repair": {
+    "checks": [
+      "historical-control"
+    ],
+    "status": "PASS"
+  },
+  "immutable_experiment_and_attempt_records": {
+    "checks": [
+      "negative-evidence",
+      "second-offline-replay"
+    ],
+    "status": "PASS"
+  },
+  "independent_behavioral_verification": {
+    "checks": [
+      "historical-control",
+      "second-offline-replay"
+    ],
+    "status": "PASS"
+  },
+  "independent_review_documentation": {
+    "checks": [
+      "diff-check"
+    ],
+    "status": "PASS"
+  },
+  "negative_evidence_validation": {
+    "checks": [
+      "negative-evidence",
+      "fixed-defect-observed"
+    ],
+    "status": "PASS"
+  },
+  "outcome_classification": {
+    "checks": [
+      "negative-evidence",
+      "fixed-defect-observed",
+      "historical-control"
+    ],
+    "status": "PASS"
+  },
+  "record_derived_reporting": {
+    "checks": [
+      "packet-regeneration",
+      "full-packet-regeneration",
+      "historical-control"
+    ],
+    "status": "PASS"
+  }
+}

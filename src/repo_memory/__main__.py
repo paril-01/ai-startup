@@ -34,23 +34,7 @@ def source_digest() -> str:
     return digest(canonical({p.relative_to(ROOT).as_posix():digest(p.read_bytes()) for p in paths}))
 
 def doctor() -> dict:
-    result={'python':sys.version,'executable':sys.executable,'platform':platform.platform(),'cpu_count':os.cpu_count(),
-        'disk_free':shutil.disk_usage(ROOT).free,'capabilities':{n:bool(shutil.which(n)) for n in ['codex','docker','wsl','ollama','git']},
-        'editor':'disk_only','API_spend_authorized':False,'included_GPT_allowance_understood':False,
-        'isolation':'not_qualified','hardware_RAM':'unknown: CIM denied in initial probe'}
-    result['cpu_identifier']=platform.processor()
-    cli=Path('C:/Users/Paril Rupani/.vscode/extensions/openai.chatgpt-26.51218.51550-win32-x64/bin/windows-x86_64/codex.exe')
-    result['bundled_codex']={'exists':cli.is_file(),'observed_version':'0.180.0-alpha.5.1','observed_supported_login_status':'Logged in using ChatGPT',
-        'inference_calls':0,'remaining_included_quota':'unknown','fresh_solver_tool_isolation':'not_verified'}
-    if (DATA/'isolated-history.json').exists():
-        result['isolation']='bubblewrap negative checks passed for historical code; pilot environments and solver boundary unqualified'
-    for name,args in [('git',['git','--version']),('ollama',['ollama','list'])]:
-        if shutil.which(args[0]):
-            record=STORE.command(args,ROOT,30)
-            result[name]={'exit_code':record['exit_code'],'evidence_id':record['evidence_id'],'output':record['stdout']}
-    save(DATA/'doctor.json',result)
-    STORE.put('doctor',result)
-    return result
+    return {'status':'blocked','reason':'Legacy machine/login observations are archival and cannot establish current capability. Prompt 01 records actual interpreter/backend commands in its packet; fresh environment qualification belongs to Prompt 02.'}
 
 def verify_inputs() -> dict:
     result=verify_archive(ROOT/'Repository_Memory_Evidence.zip')
@@ -202,28 +186,14 @@ def calibrate(response: Path | None = None) -> dict:
     return result
 
 def run_study(study: str) -> dict:
-    qualified=qualify()
-    result={'study':study,'status':'blocked','real_solver_runs':0,'manual_runs':0,'completed':0,'pending':240 if study=='pilot' else None,
-        'reason':'Mandatory qualification, isolated GPT capability and frozen primary protocol unavailable',
-        'D':'pending_independent_curator','qualified_tasks':qualified['qualified']}
-    save(DATA/(study+'.json'),result)
-    STORE.put('study_gate',result)
-    return result
+    from .evidence import RecordStore
+    from .runner_registry import register
+    capability=register(RecordStore(DATA/'prompt01/capabilities'))
+    return {'status':'blocked','requested_study':study,'capability':capability}
 
 def audit() -> dict:
-    result=STORE.audit()
-    rows=json.loads((DATA/'inputs.json').read_text())['rows']
-    assert all(r['status']=='pending' and not r['trace_id'] for r in rows)
-    result.update(planned_cells=len(rows),completed=0,real_solver_runs=0,study_complete=False,primary_success_claim_allowed=False)
-    from .evaluation import audit_outcomes
-    result['outcome_audit']=audit_outcomes(rows,{(r['task'],r['condition'],r['arm']) for r in rows},STORE.root)
-    if (DATA/'reproduce.json').exists():
-        reproduction=json.loads((DATA/'reproduce.json').read_text())
-        work=Path(reproduction.get('work_directory',str(DATA/'reproduction')))/'src/run'
-        for name,sha in reproduction['outputs'].items():
-            if digest((work/name).read_bytes())!=sha: raise ValueError('Reproduction output changed')
-    save(DATA/'audit.json',result)
-    return result
+    from .reporting import current
+    return current(ROOT)
 
 def verify_receipts() -> dict:
     checked=[]
@@ -248,66 +218,34 @@ def verify_receipts() -> dict:
     return {'status':'verified_receipts','checked':checked}
 
 def report() -> dict:
-    reports=ROOT/'reports'
-    reports.mkdir(exist_ok=True)
-    summary={name:json.loads((DATA/(name+'.json')).read_text()) for name in ['doctor','test-system','reproduce','reproduce-portable','isolated-history','isolated-numeric','isolated-legacy-full','public-measurements','reproduction-comparison','representation-mechanism','measure','qualification','calibrate','pilot','representation','natural','audit','audit-mutations','clean-install'] if (DATA/(name+'.json')).exists()}
-    summary.update(real_solver_runs=0,manual_solver_runs=0,commercial_implementation='ON_HOLD',complete_validation=False,
-        recommendation='Do not promote. Test restart and broad source reread before investing in language or learned readers.')
-    # Public report contains selected metrics only; no raw traces/corpora.
-    sanitized={k:{a:b for a,b in v.items() if a not in {'output','inputs','records'}} if isinstance(v,dict) else v for k,v in summary.items()}
-    if 'representation-mechanism' in sanitized:
-        sanitized['representation-mechanism']=[{k:v for k,v in row.items() if k in {'label','repo','commit','snapshot','same_evidence','source_bytes_sha256','language_program_utf8_bytes','syntax_document_utf8_bytes','token_count','GPT_trials','equal_budget_solver_comparison'}} for row in summary['representation-mechanism']]
-    save(reports/'summary.json',sanitized)
-    rows=json.loads((DATA/'inputs.json').read_text())['rows']
-    with (reports/'per-task.csv').open('w',newline='',encoding='utf-8') as f:
-        w=csv.writer(f);w.writerow(['task','repo','planned_cells','qualified','real_runs','A','B','C','D','R'])
-        for task in sorted({r['task'] for r in rows}):
-            group=[r for r in rows if r['task']==task]
-            w.writerow([task,group[0]['repo'],20,0,0,*(['pending']*5)])
-    proof={p.name:digest(p.read_bytes()) for p in reports.iterdir() if p.is_file() and p.name!='artifact-index.json'}
-    save(reports/'artifact-index.json',{'sanitized_artifacts':proof,'protected_evidence_root':'.dist/evidence','source_digest':source_digest()})
-    return {'status':'partial_report_written','real_solver_runs':0,'complete_validation':False}
+    from .reporting import current
+    return current(ROOT)
 
 def validate(resume: bool) -> dict:
-    stages=[('doctor',doctor),('verify-inputs',verify_inputs),('prepare',prepare),('test-system',test_system),('reproduce',reproduce),('measure',measure),('qualify',qualify),('calibrate',calibrate),('freeze',freeze),('saved-experiment-receipts',verify_receipts)]
-    journal_path=DATA/'progress.json'
-    journal=json.loads(journal_path.read_text()) if journal_path.exists() else {}
-    current=source_digest()
-    for name,fn in stages:
-        previous=journal.get(name)
-        if resume and previous and previous.get('source_digest')==current and previous.get('status') in {'verified','failed'}:
-            continue
-        try:
-            result=fn()
-            status='verified' if result.get('status') not in {'blocked','failed'} and result.get('exit_code',0)==0 and result.get('primary_freeze')!='rejected' else result.get('status','blocked')
-        except Exception as exc:
-            result={'status':'failed','error':type(exc).__name__+': '+str(exc)}
-            status='failed'
-            STORE.put('stage_failure',{'stage':name,**result})
-        journal[name]={'source_digest':current,'status':status,'result':result}
-        save(journal_path,journal)
-        print(json.dumps({'stage':name,'status':status}),flush=True)
-    for study in ['pilot','representation','natural']: run_study(study)
-    audit()
-    report()
-    (ROOT/'STATUS.md').write_text('# Persistent research status\n\nProduct implementation ON HOLD pending review.\n\n'
-        f'Last verification UTC: {datetime.datetime.now(datetime.timezone.utc).isoformat()}\nSource digest: {current}\n\n'
-        'See reports/summary.json for measured stages and .dist/progress.json for durable stage records.\n'
-        'Zero real solver runs; all 240 pilot cells pending, not failures.\n'
-        'Blockers: qualified pilot environments/checkpoints and compatibility proof, calibrated fresh GPT interface with understood quota and enforced tool boundary, independent intent reviewers and D curator. Historical bubblewrap sandbox passed negative checks.\n'
-        'Resume: `& \'.research-venv/Scripts/python.exe\' -m repo_memory validate --resume`\n'
-        'Resume skips verified stages only when the controller source digest matches; no paid calls implemented or made.\n',encoding='utf-8')
-    return {'status':'failed' if any(v['status']=='failed' for v in journal.values()) else 'blocked','complete':False,'journal':str(journal_path)}
+    return {'status':'blocked','reason':'Legacy broad validation is archival. Use verify-evidence --offline for Prompt 01; no historical reports are regenerated.'}
 
 def main() -> int:
     p=argparse.ArgumentParser()
-    p.add_argument('command',choices=['doctor','verify-inputs','reproduce','prepare','qualify','test-system','calibrate','freeze','run','audit','report','validate','measure'])
+    p.add_argument('command',choices=['doctor','verify-inputs','reproduce','prepare','qualify','test-system','calibrate','freeze','run','audit','report','validate','measure','verify-evidence'])
+    p.add_argument('--offline',action='store_true',help='Use verified cached inputs only')
+    p.add_argument('--fetch',action='store_true',help='Fetch pinned public evaluator inputs separately from execution')
+    p.add_argument('--replay',help='Read-only replay of an existing Prompt 01 run ID')
     p.add_argument('--resume',action='store_true')
     p.add_argument('--study',choices=['pilot','representation','natural'],default='pilot')
     p.add_argument('--response',type=Path,help='Actual exported manual GPT response; only for calibrate')
     args=p.parse_args()
     commands={'doctor':doctor,'verify-inputs':verify_inputs,'prepare':prepare,'reproduce':reproduce,'qualify':qualify,'test-system':test_system,'calibrate':calibrate,'freeze':freeze,'audit':audit,'report':report,'measure':measure}
     try:
+        if args.command=='verify-evidence':
+            from .verification import verify
+            if args.fetch and args.offline:raise ValueError('--fetch and --offline are mutually exclusive')
+            result=verify(ROOT,fetch=args.fetch,replay_id=args.replay)
+            print(json.dumps(result,indent=2))
+            return 1 if result.get('status')=='failed' else 2 if result.get('status')=='blocked' else 0
+        if args.replay:
+            if args.command not in {'audit','report'}:raise ValueError('--replay requires audit, report or verify-evidence')
+            from .reporting import current
+            result=current(ROOT,args.replay);print(json.dumps(result,indent=2));return 0
         if args.response is not None and args.command!='calibrate':raise ValueError('--response is only supported for calibrate')
         result=validate(args.resume) if args.command=='validate' else run_study(args.study) if args.command=='run' else calibrate(args.response) if args.command=='calibrate' else commands[args.command]()
         print(json.dumps(result,indent=2))

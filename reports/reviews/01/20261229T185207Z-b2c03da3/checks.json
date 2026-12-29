@@ -1,0 +1,891 @@
+[
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "git-status",
+    "raw_recipe": "logs/git-status.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 0.10900000017136335,
+    "started_utc": "2026-12-29T18:52:07.023603+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ee7255f91d61c20456664e5cd5dde0a33ca9c32a2b5661671523712d49ee305a"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "git-head",
+    "raw_recipe": "logs/git-head.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 0.09399999980814755,
+    "started_utc": "2026-12-29T18:52:07.131617+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c20dd0e98e9592e4e4c1aff59aef3c3b3c4a7fb29ec626e82dbf5defb06f3b3a"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "git",
+      "--version"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "git-version",
+    "raw_recipe": "logs/git-version.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 0.0940000000409782,
+    "started_utc": "2026-12-29T18:52:07.234468+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c8a49585225c896ed4a83aea2d1e4cbc3ea6c2ff2f86ab944662cd6cba25fc52"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "<checkout>\\.research-venv\\Scripts\\python.exe",
+      "--version"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "python-version",
+    "raw_recipe": "logs/python-version.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 0.0940000000409782,
+    "started_utc": "2026-12-29T18:52:07.325305+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "28a49909b06de48e8e74715182e2ac779fb2c2e6e5a87cbd7ab8d75457e52778"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "<checkout>\\.research-venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "freeze"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "dependencies",
+    "raw_recipe": "logs/dependencies.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 1.468000000109896,
+    "started_utc": "2026-12-29T18:52:07.416860+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "f7682f34f50073502b80aadd8a98f7fe87b7e193b6f3c97ef8c13b5d5d3511cd"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "git",
+      "archive",
+      "a57da9bc4a6e88c4b9e50ad7c45940487fa26ab4"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "baseline-source",
+    "raw_recipe": "logs/baseline-source.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 0.1720000000204891,
+    "started_utc": "2026-12-29T18:52:08.887504+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "40b0a74ebaae70aef002d8c2d3c8f8b25702c4826f25eca424bbc0522c223f2f"
+  },
+  {
+    "block_reason": null,
+    "category": "HARNESS_ONLY",
+    "command": [
+      "<checkout>\\.research-venv\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "baseline-tests",
+    "observed_skips": 1,
+    "observed_tests": 43,
+    "raw_recipe": "logs/baseline-tests.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 3.875,
+    "started_utc": "2026-12-29T18:52:09.132105+00:00",
+    "status": "PASS",
+    "stderr_sha256": "30a61cc9d0b0d3136f8a743b19f1cf9814d6ee6c013894785bedd1c2f1a10cf9",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "<checkout>\\.research-venv\\Scripts\\python.exe",
+      "-m",
+      "repo_memory",
+      "verify-inputs"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "baseline-inputs",
+    "raw_recipe": "logs/baseline-inputs.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 0.4380000000819564,
+    "started_utc": "2026-12-29T18:52:13.025498+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e2d1fd8a2c3319a4a56e638db4d619cdebf472365ac4bde6920ad1b04806f867"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "<checkout>\\.research-venv\\Scripts\\python.exe",
+      "-m",
+      "repo_memory",
+      "audit"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "baseline-audit",
+    "raw_recipe": "logs/baseline-audit.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 0.3279999999795109,
+    "started_utc": "2026-12-29T18:52:13.460190+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "df8d5c65cbadac761f5ef8c8784baf370bdf308864b11214e4cf79bfa8bb3f32"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "<checkout>\\.research-venv\\Scripts\\python.exe",
+      "scripts/check_unrelated_evidence.py",
+      "--store",
+      "<checkout>\\.dist\\prompt01\\20261229T185207Z-b2c03da3\\baseline\\CHECK_ONLY"
+    ],
+    "exit_code": 1,
+    "expected_exit": 1,
+    "id": "original-defect",
+    "raw_recipe": "logs/original-defect.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 0.4839999999385327,
+    "started_utc": "2026-12-29T18:52:13.795217+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ac4f8147796381bd9b9d720a71a6e40204a37e78f637247dbec862e2f5b3c9cb"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": "Controller assertion; replay: python -m repo_memory verify-evidence --offline",
+    "exit_code": null,
+    "id": "original-defect-observed",
+    "observed": {
+      "accepted": true,
+      "category": "CHECK_ONLY",
+      "invalid_claim_id": "bd70a6e02a5413d448864661b77f9fb38cf109a6930c96bfd45313e7f870b86d",
+      "old_validator_observation": {
+        "attempted": 1,
+        "pending": 0,
+        "promotion_allowed": false,
+        "study_complete": true
+      },
+      "receipt_id": "f43ed4f5b2f6f6da6f56fa56cb326426382a2cfc7a0f2f2300e29ba94799649a",
+      "unrelated_command_exit": 0
+    },
+    "reproducibility": "public pinned inputs except original owner-provided ZIP",
+    "status": "PASS"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": "Controller assertion; replay: python -m repo_memory verify-evidence --offline",
+    "exit_code": null,
+    "id": "zip-checks",
+    "observed": {
+      "archive_sha256": "72f8ca0d8e2c060edebbd57d78736035543315ee8c768df795b0accb9bf6aabb",
+      "historical_planned_rows": 240,
+      "verified_members": 59
+    },
+    "reproducibility": "public pinned inputs except original owner-provided ZIP",
+    "status": "PASS"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "<checkout>\\.research-venv\\Scripts\\python.exe",
+      "scripts/check_unrelated_evidence.py",
+      "--store",
+      "<checkout>\\.dist\\prompt01\\20261229T185207Z-b2c03da3\\after\\CHECK_ONLY"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "fixed-defect",
+    "raw_recipe": "logs/fixed-defect.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 0.625,
+    "started_utc": "2026-12-29T18:52:14.294638+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "94e566609f52f4fdfcd8cfde3d4ac93fb7dac9b93472661b8e9fa5d5d8d68dbd"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": "Controller assertion; replay: python -m repo_memory verify-evidence --offline",
+    "exit_code": null,
+    "id": "fixed-defect-observed",
+    "observed": {
+      "accepted": false,
+      "category": "CHECK_ONLY",
+      "invalid_claim_id": "40e10d2791182a6d74f53b2fa887b62233bac4424c4e3f121a32f9321691ca07",
+      "receipt_id": "730d6dd8d9c6b8ef80245a2679883ce7b2b21a26c4be474456020b986929e900",
+      "rejection": "Legacy outcome is unqualified: registered v2 controller and behavioral replay required",
+      "unrelated_command_exit": 0
+    },
+    "reproducibility": "public pinned inputs except original owner-provided ZIP",
+    "status": "PASS"
+  },
+  {
+    "block_reason": null,
+    "category": "HARNESS_ONLY",
+    "command": [
+      "<checkout>\\.research-venv\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "regressions",
+    "observed_skips": 1,
+    "observed_tests": 54,
+    "raw_recipe": "logs/regressions.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 5.765999999828637,
+    "started_utc": "2026-12-29T18:52:14.938617+00:00",
+    "status": "PASS",
+    "stderr_sha256": "a4820e9851ceeaad86303853523cfd4742258d1521e4b612321385e6aae3a86b",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "block_reason": null,
+    "category": "HARNESS_ONLY",
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu",
+      "--exec",
+      "env",
+      "PYTHONPATH=/mnt/e/ai startup/src",
+      "PYTHONUTF8=1",
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/mnt/e/ai startup/tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "linux-regressions",
+    "observed_skips": 0,
+    "observed_tests": 54,
+    "raw_recipe": "logs/linux-regressions.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 12.375,
+    "started_utc": "2026-12-29T18:52:20.711408+00:00",
+    "status": "PASS",
+    "stderr_sha256": "ba60e8bd68ce7f41ec10a8c8e08c9a895c35bc3b18a5e0c429a30588dd4ccbc0",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "block_reason": null,
+    "category": "historical_control",
+    "command": "Controller assertion; replay: python -m repo_memory verify-evidence --offline",
+    "exit_code": null,
+    "id": "historical-control",
+    "observed": {
+      "cases": [
+        {
+          "assertions": 1,
+          "condition": "base",
+          "exception": null,
+          "execution_ref": "5a660907f97db2097cdecdd89b51ae271475fedcb114644869c922a4cab12de6",
+          "revision": "d45cc414e33aa4e08a73e0993574df4397e2e9db",
+          "source_digest": "bdef700214d1d243d5ee61b60fa161b75e1d9c30efac30a1ddb385c28f58af28",
+          "status": "pass",
+          "task": "p17",
+          "test_id": "archive.control"
+        },
+        {
+          "assertions": 1,
+          "condition": "base",
+          "exception": "AssertionError",
+          "execution_ref": "5a660907f97db2097cdecdd89b51ae271475fedcb114644869c922a4cab12de6",
+          "revision": "d45cc414e33aa4e08a73e0993574df4397e2e9db",
+          "source_digest": "bdef700214d1d243d5ee61b60fa161b75e1d9c30efac30a1ddb385c28f58af28",
+          "status": "fail",
+          "task": "p17",
+          "test_id": "archive.target"
+        },
+        {
+          "assertions": 4,
+          "condition": "base",
+          "exception": null,
+          "execution_ref": "5a660907f97db2097cdecdd89b51ae271475fedcb114644869c922a4cab12de6",
+          "revision": "d45cc414e33aa4e08a73e0993574df4397e2e9db",
+          "source_digest": "bdef700214d1d243d5ee61b60fa161b75e1d9c30efac30a1ddb385c28f58af28",
+          "status": "pass",
+          "task": "p17",
+          "test_id": "upstream.test_addlist"
+        },
+        {
+          "assertions": 2,
+          "condition": "base",
+          "exception": "AssertionError",
+          "execution_ref": "5a660907f97db2097cdecdd89b51ae271475fedcb114644869c922a4cab12de6",
+          "revision": "d45cc414e33aa4e08a73e0993574df4397e2e9db",
+          "source_digest": "bdef700214d1d243d5ee61b60fa161b75e1d9c30efac30a1ddb385c28f58af28",
+          "status": "fail",
+          "task": "p17",
+          "test_id": "upstream.test_addlist_iterator"
+        },
+        {
+          "assertions": 1,
+          "condition": "fix",
+          "exception": null,
+          "execution_ref": "c62ef5166749fed7bb5f802e8387831263cefa749db4c2ff90e243f373437c44",
+          "revision": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+          "source_digest": "87a09179128e095381c8a2db658767d1847791b153e881202001260b655898ba",
+          "status": "pass",
+          "task": "p17",
+          "test_id": "archive.control"
+        },
+        {
+          "assertions": 1,
+          "condition": "fix",
+          "exception": null,
+          "execution_ref": "c62ef5166749fed7bb5f802e8387831263cefa749db4c2ff90e243f373437c44",
+          "revision": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+          "source_digest": "87a09179128e095381c8a2db658767d1847791b153e881202001260b655898ba",
+          "status": "pass",
+          "task": "p17",
+          "test_id": "archive.target"
+        },
+        {
+          "assertions": 4,
+          "condition": "fix",
+          "exception": null,
+          "execution_ref": "c62ef5166749fed7bb5f802e8387831263cefa749db4c2ff90e243f373437c44",
+          "revision": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+          "source_digest": "87a09179128e095381c8a2db658767d1847791b153e881202001260b655898ba",
+          "status": "pass",
+          "task": "p17",
+          "test_id": "upstream.test_addlist"
+        },
+        {
+          "assertions": 8,
+          "condition": "fix",
+          "exception": null,
+          "execution_ref": "c62ef5166749fed7bb5f802e8387831263cefa749db4c2ff90e243f373437c44",
+          "revision": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+          "source_digest": "87a09179128e095381c8a2db658767d1847791b153e881202001260b655898ba",
+          "status": "pass",
+          "task": "p17",
+          "test_id": "upstream.test_addlist_iterator"
+        }
+      ],
+      "summary": {
+        "assignments": 2,
+        "attempts": 2,
+        "capabilities": [
+          {
+            "available": false,
+            "kind": "capability",
+            "observed_utc": "2026-12-29T18:52:33.615246+00:00",
+            "reason": "No independently qualified provider/action runner; Prompt 06 not implemented",
+            "runner_id": "gpt",
+            "schema": "repo-memory-evidence/v2",
+            "scope": "GPT repairs"
+          }
+        ],
+        "category": "historical_control",
+        "claims": "Narrow public historical evaluator control; no GPT, compatibility, preservation or intent result",
+        "eligible_attempts": 0,
+        "gpt_attempts": 0,
+        "historical_controls": 2,
+        "incidents": [],
+        "paired": [],
+        "performance": null,
+        "promotion_allowed": false,
+        "status_counts": {
+          "completed": 1,
+          "failed": 1
+        },
+        "study_complete": false
+      }
+    },
+    "reproducibility": "public pinned inputs except original owner-provided ZIP",
+    "status": "PASS"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": "Controller assertion; replay: python -m repo_memory verify-evidence --offline",
+    "exit_code": null,
+    "id": "negative-evidence",
+    "observed": [
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "wrong-revision-receipt",
+        "observed": "reject",
+        "reason": "Wrong execution assignment or attempt"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "missing-source-digest",
+        "observed": "reject",
+        "reason": "Executed source identity mismatch"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "stale-source-digest",
+        "observed": "reject",
+        "reason": "Executed source identity mismatch"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "zero-executed-tests",
+        "observed": "reject",
+        "reason": "Missing, empty or duplicated tests"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "skipped-test",
+        "observed": "reject",
+        "reason": "Skipped or empty assertion evidence"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "zero-assertions",
+        "observed": "reject",
+        "reason": "Skipped or empty assertion evidence"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "duplicated-test",
+        "observed": "reject",
+        "reason": "Missing, empty or duplicated tests"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "wrapper-hides-failure",
+        "observed": "reject",
+        "reason": "Wrapper status disagrees with assertions"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "v2-unrelated-successful-command",
+        "observed": "reject",
+        "reason": "Expecting value: line 1 column 1 (char 0)"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "v2-wrong-source-binding",
+        "observed": "reject",
+        "reason": "Wrong source revision/digest"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "missing-criterion-checks",
+        "observed": "reject",
+        "reason": "Missing or duplicated criterion checks"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "unresolved-adjudication",
+        "observed": "reject",
+        "reason": "Independent adjudication missing"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "immutable-attempt-replacement",
+        "observed": "reject",
+        "reason": "Wrong evidence kind"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "duplicate-execution-identity",
+        "observed": "reject",
+        "reason": "Immutable identity reused with different contents"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "altered-output",
+        "observed": "reject",
+        "reason": "Evidence object changed"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "self-declared-paired-success",
+        "observed": "reject",
+        "reason": "Pairing requires pipeline-validated primary outcomes"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "incomplete; zero attempts",
+        "id": "pending-only-roster",
+        "observed": "incomplete; zero attempts"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "reject",
+        "id": "duplicated-assignment",
+        "observed": "reject",
+        "reason": "Missing, duplicate or unexpected assignments"
+      },
+      {
+        "category": "CHECK_ONLY",
+        "expected": "zero GPT attempts",
+        "id": "historical-scope-only",
+        "observed": "zero GPT attempts"
+      }
+    ],
+    "reproducibility": "public pinned inputs except original owner-provided ZIP",
+    "status": "PASS"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": "Controller assertion; replay: python -m repo_memory verify-evidence --offline",
+    "exit_code": null,
+    "id": "upstream-continues-without-archive",
+    "observed": [
+      {
+        "cases": [
+          {
+            "assertions": 2,
+            "exception": {
+              "message": "",
+              "traceback": "Traceback (most recent call last):\n  File \"/eval/behavior_runner.py\", line 56, in main\n    observed=func()\n             ^^^^^^\n  File \"/eval/test_dictutils.py\", line 281, in test_addlist_iterator\n    assert omd.getlist('a') == [1, 2, 3]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+              "type": "AssertionError"
+            },
+            "id": "upstream.test_addlist_iterator",
+            "status": "fail"
+          },
+          {
+            "assertions": 4,
+            "exception": null,
+            "id": "upstream.test_addlist",
+            "status": "pass"
+          }
+        ],
+        "condition": "base",
+        "exit_code": 1
+      },
+      {
+        "cases": [
+          {
+            "assertions": 8,
+            "exception": null,
+            "id": "upstream.test_addlist_iterator",
+            "status": "pass"
+          },
+          {
+            "assertions": 4,
+            "exception": null,
+            "id": "upstream.test_addlist",
+            "status": "pass"
+          }
+        ],
+        "condition": "fix",
+        "exit_code": 0
+      }
+    ],
+    "reproducibility": "public pinned inputs except original owner-provided ZIP",
+    "status": "PASS"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": "Controller assertion; replay: python -m repo_memory verify-evidence --offline",
+    "exit_code": null,
+    "id": "second-offline-replay",
+    "observed": {
+      "cases": 8,
+      "ledger_unchanged": true,
+      "negative_checks": 19,
+      "status": "verified",
+      "summary": {
+        "assignments": 2,
+        "attempts": 2,
+        "capabilities": [
+          {
+            "available": false,
+            "kind": "capability",
+            "observed_utc": "2026-12-29T18:52:33.615246+00:00",
+            "reason": "No independently qualified provider/action runner; Prompt 06 not implemented",
+            "runner_id": "gpt",
+            "schema": "repo-memory-evidence/v2",
+            "scope": "GPT repairs"
+          }
+        ],
+        "category": "historical_control",
+        "claims": "Narrow public historical evaluator control; no GPT, compatibility, preservation or intent result",
+        "eligible_attempts": 0,
+        "gpt_attempts": 0,
+        "historical_controls": 2,
+        "incidents": [],
+        "paired": [],
+        "performance": null,
+        "promotion_allowed": false,
+        "status_counts": {
+          "completed": 1,
+          "failed": 1
+        },
+        "study_complete": false
+      }
+    },
+    "reproducibility": "public pinned inputs except original owner-provided ZIP",
+    "status": "PASS"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": "Controller assertion; replay: python -m repo_memory verify-evidence --offline",
+    "exit_code": null,
+    "id": "packet-regeneration",
+    "observed": {
+      "cases.csv": "43c97db6ab61c8bd3c2883b163a2f3216cb796419cb97638d6aa8896779b5728",
+      "summary.json": "8c1f074204ba304e4b247bc4cd66ad5fac2f6be14b558e387a112dee825fc19d"
+    },
+    "reproducibility": "public pinned inputs except original owner-provided ZIP",
+    "status": "PASS"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "<checkout>\\.research-venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-index",
+      "--find-links",
+      "<checkout>\\.dist\\prompt01\\wheels",
+      "--no-deps",
+      "--wheel-dir",
+      "<checkout>\\.dist\\prompt01\\20261229T185207Z-b2c03da3\\wheel",
+      "<checkout>"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "build-wheel",
+    "raw_recipe": "logs/build-wheel.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 14.827999999979511,
+    "started_utc": "2026-12-29T18:53:48.157971+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6fc6f452fa600356536f71c61bf9ffe5de7dfc3d856c07ce90b2e3369f76bfdd"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "<checkout>\\.research-venv\\Scripts\\python.exe",
+      "-m",
+      "venv",
+      "<checkout>\\.dist\\prompt01\\20261229T185207Z-b2c03da3\\clean install with spaces"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "clean-environment",
+    "raw_recipe": "logs/clean-environment.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 16.813000000081956,
+    "started_utc": "2026-12-29T18:54:02.976693+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "<checkout>\\.dist\\prompt01\\20261229T185207Z-b2c03da3\\clean install with spaces\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "<checkout>\\.dist\\prompt01\\20261229T185207Z-b2c03da3\\wheel\\repo_memory_research-0.1.0-py3-none-any.whl"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "clean-install",
+    "raw_recipe": "logs/clean-install.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 2.4369999999180436,
+    "started_utc": "2026-12-29T18:54:19.790221+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b8ba1da213637cf03d80ca8dab842c8f470443e76c6d09bfab41d7807fab2ccc"
+  },
+  {
+    "block_reason": null,
+    "category": "HARNESS_ONLY",
+    "command": [
+      "<checkout>\\.dist\\prompt01\\20261229T185207Z-b2c03da3\\clean install with spaces\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "clean-regressions",
+    "observed_skips": 1,
+    "observed_tests": 54,
+    "raw_recipe": "logs/clean-regressions.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 5.813000000081956,
+    "started_utc": "2026-12-29T18:54:22.223466+00:00",
+    "status": "PASS",
+    "stderr_sha256": "76bd68ca43bc8938af1b017e9c3ea7bf808b489adcbbe5faab2a832d62b996ad",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "<checkout>\\.dist\\prompt01\\20261229T185207Z-b2c03da3\\clean install with spaces\\Scripts\\python.exe",
+      "-c",
+      "import pathlib,repo_memory; p=pathlib.Path(repo_memory.__file__).resolve(); print(p); assert \"site-packages\" in str(p)"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "clean-package-identity",
+    "raw_recipe": "logs/clean-package-identity.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 0.23499999986961484,
+    "started_utc": "2026-12-29T18:54:28.056087+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ef01ea35ccad8f2ad1a609102aee76168d3af645d6ebf0e116aab81342c67afb"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "<checkout>\\.dist\\prompt01\\20261229T185207Z-b2c03da3\\clean install with spaces\\Scripts\\python.exe",
+      "-m",
+      "repo_memory",
+      "verify-evidence",
+      "--offline",
+      "--replay",
+      "20261229T185207Z-b2c03da3"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "clean-offline-replay",
+    "raw_recipe": "logs/clean-offline-replay.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 28.75,
+    "started_utc": "2026-12-29T18:54:28.284593+00:00",
+    "status": "PASS",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "98149e71b83fdd94e4dfd3824eeecd796cc07e9cdd7aa4201c535d21073c5072"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": "Controller assertion; replay: python -m repo_memory verify-evidence --offline",
+    "exit_code": null,
+    "id": "historical-inputs-unchanged",
+    "observed": {
+      "archive_sha256": "72f8ca0d8e2c060edebbd57d78736035543315ee8c768df795b0accb9bf6aabb",
+      "reports": {
+        "reports/REPORT.md": "e618c9efc5fab445ade659195dcbb1476dfa310d702ef17a7e447eeac3a8c04b",
+        "reports/acceptance.csv": "6d70931c46755083481264fba7a1771530bd001d3900864f2a9d09da44d65010",
+        "reports/artifact-index.json": "06f7399a64fd926a2f5d545f92ec783ebeec7f2602f642a9c7d553297d355ddb",
+        "reports/decisions.md": "b5e8251082e5a82c9b2ffa92525d3184e17d2f4201f7e6eca8c4c97bfb55b951",
+        "reports/handoff.md": "c98252180e8bc513822bb18e5e3fe37b40e4217bab993257f7fc973a00870ac8",
+        "reports/incidents.csv": "40e5fad775eb6c850ea3c3ac41112672eacb3c26b2b7c3fa366fe77da1b52d5c",
+        "reports/missing-evidence.csv": "ccecc59d6b83e95e8b7a7e3d1a4004ca351155d16c6a1996ee1a7bc648895c30",
+        "reports/paired-comparisons.csv": "2174a32e8ea01accc35fd9084de03395bda684e806ace620f4a6de22db7affed",
+        "reports/per-task.csv": "8ec912f94279affc8065130c0011db9460e0daaa225a74c60f44f650071b4a5a",
+        "reports/pilot-pending.csv": "7190c3c92ce6e2f2e48d8beef92b53d169310880a7149ff6c7d840d43b7a6ed8",
+        "reports/summary.json": "ad08f90d76dc4190bd825e589b7ec051f2f4232391af438ead0bc7131e61c08b"
+      }
+    },
+    "reproducibility": "public pinned inputs except original owner-provided ZIP",
+    "status": "PASS"
+  },
+  {
+    "block_reason": null,
+    "category": "CHECK_ONLY",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "id": "diff-check",
+    "raw_recipe": "logs/diff-check.{stdout,stderr}",
+    "reproducibility": "public command; ZIP checks additionally require owner-provided archive",
+    "seconds": 0.10999999986961484,
+    "started_utc": "2026-12-29T18:54:57.065469+00:00",
+    "status": "PASS",
+    "stderr_sha256": "a3b4c7b62e89579700ffea89eb026f14a9db21ad987604fe778ea6b6afc3df95",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

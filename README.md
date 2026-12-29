@@ -3,6 +3,20 @@
 This is a local validation build. **Commercial product work is on hold for review.**
 No scored GPT repair trials have run. Pending assignments are not failures.
 
+Prompt 01 introduces the [v2 evidence protocol](protocols/evidence-v2.md). Current
+verification is `python -m repo_memory verify-evidence --fetch`, followed by
+`python -m repo_memory verify-evidence --offline --replay RUN_ID` using its reported
+run ID. Public downloads require network access; offline runs require the verified
+cache. Historical code executes only inside Linux bubblewrap (WSL Ubuntu on Windows).
+The owner-provided evidence ZIP enables additional archive checks. Each run creates
+a new review packet under `reports/reviews/01/`; raw evidence stays under `.dist/`.
+`audit`, `report` and the packet finalizer share the validated v2 pipeline. The broad
+legacy `validate` workflow is disabled so it cannot overwrite historical reports.
+Older setup and report sections below describe the archived research workflow.
+The legacy `doctor` command is retired and returns BLOCKED; it cannot repeat old
+login or machine observations as current facts. Actual interpreter/backend commands
+for this scope are captured by `verify-evidence`.
+
 Read [the report](reports/REPORT.md), [decisions](reports/decisions.md),
 [handoff](reports/handoff.md) and [persistent status](STATUS.md).
 

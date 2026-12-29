@@ -97,3 +97,76 @@ class Store:
             prefix += line
             count += 1
         return {'events': count, 'ledger_sha256': digest(prefix), 'integrity': 'pass', 'authenticity': 'local hashes do not establish external authenticity'}
+
+class RecordStore(Store):
+    """V2 records share storage mechanics, never legacy scoring authority."""
+    def audit(self) -> dict:
+        result=super().audit()
+        keys={json.loads(line)['key'] for line in (self.root/'attempts.jsonl').read_bytes().splitlines()}
+        for key in keys:self.load(key)
+        return result|{'validated_v2_objects':len(keys),'legacy_scoring_allowed':False}
+
+    def put_record(self, value: dict) -> str:
+        from .records import validate
+        validate(value)
+        return self.put(value['kind'],value)
+
+    def load(self, key: str, kind: str | None = None) -> dict:
+        from .records import sha, validate, require
+        require(sha(key),'Invalid evidence object ID')
+        path=self.root/(key+'.json')
+        require(not path.is_symlink(),'Evidence symlink rejected')
+        raw=path.read_bytes()
+        require(digest(raw)==key,'Evidence object digest mismatch')
+        value=validate(json.loads(raw))
+        require(canonical(value)==raw,'Noncanonical evidence record')
+        require(kind is None or value['kind']==kind,'Wrong evidence kind')
+        ledger=self.root/'attempts.jsonl'
+        require(ledger.exists(),'Unregistered evidence object')
+        require(any(json.loads(line).get('key')==key for line in ledger.read_bytes().splitlines()),'Unregistered evidence object')
+        if value['kind']=='artifact':
+            require(digest(bytes.fromhex(value['content_hex']))==value['sha256'],'Artifact content digest mismatch')
+        return value
+
+    def artifact(self, data: bytes, media_type: str = 'application/octet-stream') -> str:
+        from .records import record
+        return self.put_record(record('artifact',media_type=media_type,content_hex=data.hex(),sha256=digest(data)))
+
+    def bytes(self, key: str) -> bytes:
+        return bytes.fromhex(self.load(key,'artifact')['content_hex'])
+
+    def json(self, key: str):
+        return json.loads(self.bytes(key))
+
+    def bind(self, namespace: str, identity: str, key: str) -> None:
+        """Immutable controller registration, separate from submitted result values."""
+        from .records import require
+        kinds={'manifests':'manifest','assignments':'assignment','attempts':'attempt','executions':'execution',
+               'outcomes':'terminal','capabilities':'capability','adjudications':'adjudication'}
+        require(namespace in kinds,'Unknown controller registry')
+        self.load(key,kinds[namespace])
+        safe=digest(identity.encode())
+        folder=self.root/'registry'/namespace;folder.mkdir(parents=True,exist_ok=True)
+        path=folder/(safe+'.json')
+        data=canonical({'identity':identity,'ref':key})
+        with ledger_lock(self.root/'ledger.lock'):
+            if path.exists():
+                require(path.read_bytes()==data,'Immutable identity reused with different contents')
+            else:
+                with path.open('xb') as stream:stream.write(data)
+
+    def registered(self, namespace: str) -> dict[str,str]:
+        from .records import require
+        result={}
+        for path in sorted((self.root/'registry'/namespace).glob('*.json')):
+            require(not path.is_symlink(),'Registry symlink rejected')
+            value=json.loads(path.read_bytes())
+            require(set(value)=={'identity','ref'} and path.stem==digest(value['identity'].encode()),'Changed registry identity')
+            require(value['identity'] not in result,'Duplicate registry identity')
+            self.load(value['ref'])
+            result[value['identity']]=value['ref']
+        return result
+
+    def assert_registered(self, namespace: str, identity: str, ref: str) -> None:
+        from .records import require
+        require(self.registered(namespace).get(identity)==ref,'Receipt is not a controller-registered '+namespace+' record')

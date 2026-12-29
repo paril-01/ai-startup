@@ -1,0 +1,29 @@
+{
+  "assignments": 2,
+  "attempts": 2,
+  "capabilities": [
+    {
+      "available": false,
+      "kind": "capability",
+      "observed_utc": "2026-12-29T18:52:33.615246+00:00",
+      "reason": "No independently qualified provider/action runner; Prompt 06 not implemented",
+      "runner_id": "gpt",
+      "schema": "repo-memory-evidence/v2",
+      "scope": "GPT repairs"
+    }
+  ],
+  "category": "historical_control",
+  "claims": "Narrow public historical evaluator control; no GPT, compatibility, preservation or intent result",
+  "eligible_attempts": 0,
+  "gpt_attempts": 0,
+  "historical_controls": 2,
+  "incidents": [],
+  "paired": [],
+  "performance": null,
+  "promotion_allowed": false,
+  "status_counts": {
+    "completed": 1,
+    "failed": 1
+  },
+  "study_complete": false
+}
